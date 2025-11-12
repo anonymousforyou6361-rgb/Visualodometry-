@@ -4,16 +4,6 @@ import cv2
 import argparse
 from pathlib import Path
 
-
-def align_trajectories(gt_traj, est_traj):
-    centroid_gt = np.mean(gt_traj, axis=0)
-    centroid_est = np.mean(est_traj, axis=0)
-    gt_centered = gt_traj - centroid_gt
-    est_centered = est_traj - centroid_est
-    scale = np.linalg.norm(gt_centered) / np.linalg.norm(est_centered)
-    est_aligned = est_centered * scale + centroid_gt
-    return est_aligned
-
 def parse_kitti_calib(calib_file):
     """Parse KITTI calibration file and extract K from P0 (left camera)"""
     with open(calib_file, 'r') as f:
